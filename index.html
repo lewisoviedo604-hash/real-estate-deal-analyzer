@@ -7,7 +7,7 @@
 <script type="module" src="./src/app.js"></script>
 </head>
 <body>
-<header><div class="wrap nav"><a href="./" class="brand"><span class="mark" aria-hidden="true">DA</span> Deal Analyzer</a><span class="version">OPEN SOURCE · v0.1</span></div></header>
+<header><div class="wrap nav"><a href="./" class="brand"><span class="mark" aria-hidden="true">DA</span> Deal Analyzer</a><span class="version">OPEN SOURCE · v0.2</span></div></header>
 <main class="wrap">
 <section class="intro"><div><p class="eyebrow">INVESTMENT WORKSHEET</p><h1>Run the numbers.</h1><p>Compare a renovation, wholesale assignment or long-term rental using your own assumptions.</p></div><div class="actions"><button id="reset" type="button">Load example</button><button id="export" type="button" class="primary">Export CSV</button></div></section>
 <div class="workspace">
@@ -19,6 +19,7 @@
 <article class="panel"><h2>Wholesale</h2><dl><dt>Assignment fee</dt><dd id="fee">—</dd><dt>Buyer's all-in cost</dt><dd id="buyerCost">—</dd><dt>Buyer's flip profit</dt><dd id="buyerProfit">—</dd></dl></article>
 <article class="panel rental"><h2>Long-term rental</h2><dl><dt>Loan amount</dt><dd id="loan">—</dd><dt>Monthly debt payment</dt><dd id="debtService">—</dd><dt>Effective monthly rent</dt><dd id="effectiveRent">—</dd><dt>Monthly net operating income</dt><dd id="noi">—</dd><dt>Initial cash invested</dt><dd id="cashInvested">—</dd><dt>Monthly cash flow</dt><dd id="cashFlow">—</dd><dt>Annual cash-on-cash</dt><dd id="cashOnCash">—</dd><dt>Cap rate on purchase + repairs</dt><dd id="capRate">—</dd><dt>Debt service coverage (DSCR)</dt><dd id="dscr">—</dd></dl></article>
 </div>
+<article class="panel sensitivity"><h2>Scenario stress test</h2><p class="muted">Illustrative downside: ARV and rent −10%, repairs +15%. Upside reverses these adjustments. All other assumptions unchanged.</p><div class="table-scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Flip profit</th><th scope="col">Buyer profit</th><th scope="col">Rental/mo</th></tr></thead><tbody id="scenario-body"></tbody></table></div></article>
 <aside class="note"><b>Assumptions matter.</b> Enter taxes, insurance, management, HOA and maintenance in operating expenses. Include financing and carry costs in flip holding costs. Results exclude income taxes and are estimates, not appraisals or investment advice.</aside>
 </section></div>
 </main><footer class="wrap">MIT licensed · Runs locally in your browser · No account or tracking</footer>

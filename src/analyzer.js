@@ -23,3 +23,11 @@ export function analyze(input) {
   return {saleCosts,projectCost,flipProfit,flipRoi:projectCost>0?100*flipProfit/projectCost:null,buyerCost,buyerProfit,loan,debtService,effectiveRent,noi,cashFlow,cashInvested,cashOnCash:cashInvested>0?1200*cashFlow/cashInvested:null,capRate:purchase+repairs>0?1200*noi/(purchase+repairs):null,dscr:debtService>0?noi/debtService:null};
 }
 export const example=Object.freeze({purchase:180000,repairs:30000,closing:6000,arv:275000,saleRate:6,holding:8000,assignment:10000,rent:2200,vacancyRate:5,expenses:650,downRate:25,interestRate:7,years:30});
+
+/** Illustrative stress tests, not forecasts. Change exit value and rent by 10%, and repairs by 15%. */
+export function sensitivity(input) {
+  const base=analyze(input);
+  const down=analyze({...input,arv:input.arv*0.9,rent:input.rent*0.9,repairs:input.repairs*1.15});
+  const up=analyze({...input,arv:input.arv*1.1,rent:input.rent*1.1,repairs:input.repairs*0.85});
+  return [['Downside',down],['Base case',base],['Upside',up]].map(([label,r])=>({label,flipProfit:r.flipProfit,buyerProfit:r.buyerProfit,cashFlow:r.cashFlow}));
+}
